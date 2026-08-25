@@ -1,18 +1,24 @@
 DATE: 2026-08-25
-PROJECT STATUS: Semantic speech/music multi-minute development build complete
-BASE COMMIT: ee68d51
+PROJECT STATUS: v0.4 production speech/LRV/render hardening complete
+BASE COMMIT: cd936a1
 NEW COMMIT: pending
+REMOTE: private https://github.com/Sunchiezo38/ai-moto-video-editor
 
-ENVIRONMENT: Python 3.13.7; FFmpeg 2026-07-09; RTX 2070 SUPER 8 GB; CTranslate2 sees CUDA. CUDA inference blocked by missing cublas64_12.dll; automatic CPU int8 fallback works. faster-whisper 1.2.1; librosa 0.11.0.
-SOURCE TESTED: G:\DCIM\Camera01\VID_20260819_160215_10_016.mp4
-SOURCE DURATION: 1003.97 seconds (16:43.97), HEVC 3840x2160 + AAC; read-only.
-ASR: faster-whisper small, CPU int8, Russian, word timestamps + VAD. 32 speech regions, 88.34s, 201 words, RTF 0.024. Navigation prompts and some road-noise errors remain.
-SEMANTICS: lexical_context_v1; embedding fallback disabled. Selected events: personal_commentary=2, unknown_dialogue=1. Labels are confidence signals.
-MUSIC: music\polovinka, Iseehell - Я думаю про тебя (Iseehell Pitch Up Remix).mp3; 113.737s; 135.999 BPM; 222 beats; librosa. Source unchanged; no loop.
-STORY: 23 merged candidates; 32 duplicates suppressed; 3 segments; 152.48s final; chronology preserved. Source ranges: 45.00-103.72, 450.00-495.00, 945.00-993.76.
-AUDIO: 22 duck intervals; -12dB normal / -26dB dialogue; 200ms attack / 700ms release; source audio coverage 100%; music coverage 113.737s. Measured -17.23 LUFS, -1.99 dBTP, LRA 9.40.
-PERFORMANCE: first full run 304.1s; resume/rerender 9.3s; cache avoids ASR and select transcode.
-TESTS: 19 passed; FFprobe H.264 1920x1080 + AAC stereo 48kHz; A/V durations differ <1ms; two frames visually inspected.
-FILES CHANGED: project/config/docs plus speech, semantics, dedup, music analyzer, audio mix, renderer and tests.
-KNOWN ISSUES: missing CUDA 12 cuBLAS; navigation discrimination; corrected non-monotonic AAC DTS at two concat boundaries; high bitrate; beat snap unused because selected cuts contain speech; no two-pass loudnorm render.
-NEXT BEST TASK: navigation/human discrimination, adaptive road/scenic candidates, NVENC benchmark, loudness normalization, multi-file story test.
+ENVIRONMENT: Python 3.13.7; faster-whisper 1.2.1; CTranslate2 4.8.1; RTX 2070 SUPER 8192 MiB; driver 610.74; FFmpeg CUDA/NVENC available. CUDA ASR blocked exactly by absent cublas64_12.dll and cuDNN DLLs. Current CTranslate2 needs CUDA 12 cuBLAS + cuDNN 9. CPU int8 fallback retained. No full CUDA toolkit installed.
+
+FULL SHIFT: 20 MP4; 10999.138s (03:03:19); 165.78 GB. Audio-first only. 222 atomic speech regions; 772.000s speech; 1367 words. Batched primary ASR + empty-source non-batched fallback + bounded 120s tail scan. Base cached ASR compute 435.148s (RTF 0.0396); observed initial full-shift wall 605.7s before supplemental hardening; resume 0.458s with 20/20 hits.
+
+SEMANTICS: lexical_context_v2, prototype version delivery_v2_2026-08-25. navigation_prompt=46 (182.830s), generic_dialogue=84, unknown_speech=70, personal_commentary=13, restaurant_interaction=4, customer_interaction=2, conflict=2, delivery_handoff=1. Navigation is retained but receives no human-dialogue bonus. Long ASR regions atomized from word timestamps before semantics.
+
+LRV: 20 MP4 mappings plus 1 orphan LRV. Four representative pairs visually validated at 10/50/90% with minimum similarities 0.9731-0.9991 and duration deltas <=0.0334s; only these are proxy_safe. Other 16 are probable metadata-only and disabled. Long pair 60s equal scan: MP4 100.461s, LRV 1.625s, measured 61.822x speedup.
+
+RENDER: known 152.6s regression rerendered. AAC concat re-encoded at stereo 48kHz with aresample async/first_pts; zero non-monotonic DTS warnings. CRF23/veryfast chosen from benchmark: 31.47MB/26.38Mbps/16.26s vs old 45.52MB/38.14Mbps/16.92s on 10s sample. Final 510384978 bytes, 26.757Mbps (old ~722.6MB). Two-pass loudnorm pass2: -15.99 LUFS, -1.50dBTP, LRA 7.5; independent final measurement approximately -16.03 LUFS/-1.40dBTP.
+
+AUDIO MIX: 22 duck regions; speech/ducked 53.18s; music coverage 113.737s; average music gain -26.0dB during speech and -12.484dB outside; source audio preserved.
+
+TESTS: 26 passed. Added navigation, delivery classes, repetition, atomization, LRV similarity, loudnorm parsing/building, mix diagnostics and existing regression coverage.
+
+OUTPUTS: speech_index.json; speech_semantics_global.json; proxy_registry.json; loudnorm_measurement.json; audio_mix_diagnostics.json; human_review.txt; story_diagnostics.txt; full_shift_performance.txt; final_video.mp4.
+
+KNOWN ISSUES: CUDA runtime libraries absent; semantic rules remain conservative and ASR has noise errors; only 4/20 LRV pairs visually validated; 81ms A/V duration delta after AAC/loudnorm is within one AAC framing interval but should remain monitored; scene/motion density was not persisted in v0.3 timeline; no diarization/VLM/full-day visual scan.
+NEXT BEST TASK: human-review the manifest/final, validate remaining LRV pairs incrementally, improve navigation cadence/near-duplicate rules, then build global delivery-cycle story units from the speech map.

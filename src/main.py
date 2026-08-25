@@ -13,17 +13,21 @@ from .dedup import temporal_deduplicate
 from .ingest import discover, map_lrv, probe
 from .io_utils import atomic_json, ensure_output_not_inside_input
 from .models import Candidate, MediaFile
-from .render import concat, export_clip, mix_music
+from .render import concat, export_clip, loudnorm_two_pass, mix_music
 from .signals import detect_nonsilent, detect_scenes
 from .story import build
 from .speech import FasterWhisperProvider
 from .speech_semantics import analyze
 from .music_analyzer import analyze_music, discover_music
+from .production_index import build_global_semantics, build_speech_index
+from .proxy_registry import build_registry, sparse_decode_benchmark
+from .reports import generate_review_manifests
+from .audio_mix import mix_diagnostics
 
 
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="AI Moto Video Editor")
-    p.add_argument("--mode", choices=["scan", "selects", "story", "render", "full"], default="full")
+    p.add_argument("--mode", choices=["scan", "selects", "story", "render", "full", "speech-index", "proxy-registry"], default="full")
     p.add_argument("--input", default=r"G:\DCIM\Camera01")
     p.add_argument("--output", default="Result")
     p.add_argument("--music-dir", default="music")
@@ -74,6 +78,29 @@ def main(argv: list[str] | None = None) -> int:
             failures.append({"path": str(path), "error": str(exc)})
     atomic_json(index_path, {"files": [m.json() for m in media], "failed": failures})
     print(f"Indexed {len(media)} files, {sum(m.duration for m in media)/3600:.2f}h, {sum(m.size for m in media)/1e9:.2f} GB")
+    if args.mode == "speech-index":
+        index = build_speech_index(files, output, args.asr_model, args.asr_device, args.resume)
+        atomic_json(output / "analysis" / "speech_index.json", index)
+        semantics = build_global_semantics(index)
+        atomic_json(output / "analysis" / "speech_semantics_global.json", semantics)
+        print(f"SPEECH TOTAL regions={index['totals']['speech_regions']} words={index['totals']['transcript_words']} "
+              f"duration={index['totals']['speech_duration']:.1f}s")
+        return 0
+    if args.mode == "proxy-registry":
+        registry = build_registry(files)
+        safe = [x for x in registry["pairs"] if x.get("proxy_safe")]
+        if safe:
+            pair = max(safe, key=lambda value: float(value.get("mp4_metadata", {}).get("duration", 0)))
+            original = probe(Path(pair["mp4"]))
+            proxy = probe(Path(pair["lrv"]))
+            original_benchmark = sparse_decode_benchmark(Path(pair["mp4"]), original.duration)
+            proxy_benchmark = sparse_decode_benchmark(Path(pair["lrv"]), proxy.duration)
+            registry["benchmark"] = {"original": original_benchmark, "proxy": proxy_benchmark,
+                                     "measured_speedup": round(original_benchmark["wall_seconds"] /
+                                                               max(.001, proxy_benchmark["wall_seconds"]), 3)}
+        atomic_json(output / "analysis" / "proxy_registry.json", registry)
+        print(f"PROXY REGISTRY pairs={len(registry['pairs'])} safe={len(safe)} orphans={len(registry['orphan_lrv'])}")
+        return 0
     if args.mode == "scan" or args.dry_run:
         return 0
     range_start, range_end = 0.0, None
@@ -88,7 +115,8 @@ def main(argv: list[str] | None = None) -> int:
                          "max_source_minutes": args.max_source_minutes}
     cache_valid = cached_document.get("analysis_config") == expected_analysis
     suppressed: list[Candidate] = []
-    if args.resume and candidates_path.exists() and not args.force_stage and cache_valid:
+    force_analysis = args.force_stage in {"analysis", "speech", "vision"}
+    if args.resume and candidates_path.exists() and not force_analysis and cache_valid:
         candidates = [_candidate(x) for x in cached_document["candidates"]]
         suppressed = [_candidate(x) for x in cached_document.get("duplicates_suppressed", [])]
         print(f"CACHE HIT candidates: {len(candidates)}")
@@ -164,13 +192,17 @@ def main(argv: list[str] | None = None) -> int:
     clips: list[Path] = []
     for number, candidate in enumerate(selected, 1):
         clip = output / "selects" / f"select_{number:03}.mp4"
-        if not (args.resume and clip.exists() and not args.force_stage):
+        force_render = args.force_stage == "render"
+        if not (args.resume and clip.exists() and not force_render):
             print(f"RENDER [{number:02}/{len(selected):02}] {candidate.source_name} {candidate.start:.1f}-{candidate.end:.1f}", flush=True)
             export_clip(candidate, clip)
         clips.append(clip)
     source_final = output / "final" / "source_audio_edit.mp4"
-    concat(clips, source_final)
+    concat_stderr = concat(clips, source_final)
+    if "non-monotonic" in concat_stderr.lower() or "non-monotonous" in concat_stderr.lower():
+        raise RuntimeError("Regression: concat produced non-monotonic DTS")
     final = output / "final" / "final_video.mp4"
+    mixed = output / "final" / "mixed_pre_loudnorm.mp4"
     music_files = [] if args.no_music else discover_music(Path(args.music_dir))
     if music_files:
         music_analysis = analyze_music(music_files[0])
@@ -180,10 +212,14 @@ def main(argv: list[str] | None = None) -> int:
             segment["music_source_in"] = segment["timeline_in"] if segment["timeline_in"] < music_analysis.duration else None
             segment["music_source_out"] = min(segment["timeline_out"], music_analysis.duration) if segment["timeline_in"] < music_analysis.duration else None
         atomic_json(timeline_path, timeline)
-        mix_music(source_final, music_files[0], final, timeline_speech)
+        atomic_json(output / "analysis" / "audio_mix_diagnostics.json",
+                    mix_diagnostics(timeline_cursor, timeline_speech, music_analysis.duration))
+        mix_music(source_final, music_files[0], mixed, timeline_speech)
     else:
-        shutil.copy2(source_final, final)
+        shutil.copy2(source_final, mixed)
         atomic_json(output / "analysis" / "music_analysis.json", {"music_used": False, "reason": "no supported music"})
+    loudness = loudnorm_two_pass(mixed, final)
+    atomic_json(output / "final" / "loudnorm_measurement.json", loudness)
     check = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration,size", "-of", "json", str(final)],
                            check=True, capture_output=True, text=True, encoding="utf-8")
     validation = json.loads(check.stdout)
@@ -238,6 +274,7 @@ def main(argv: list[str] | None = None) -> int:
         f"candidates={len(candidates)}\nsuppressed={len(suppressed)}\nselects={len(selected)}\n"
         f"final_duration={timeline_cursor:.3f}\nduck_regions={len(timeline_speech)}\n"
         f"processing_seconds={time.monotonic()-started:.3f}\n", encoding="utf-8")
+    generate_review_manifests(output)
     print(f"FINAL: {final.resolve()}")
     print(f"PROCESSING TIME: {time.monotonic()-started:.1f}s")
     return 0

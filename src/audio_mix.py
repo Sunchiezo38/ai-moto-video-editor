@@ -38,3 +38,22 @@ def duck_volume_expression(regions: list[tuple[float, float]], normal_db: float 
                       f"if(between(t,{start:.4f},{end:.4f}),{ducked:.8f},"
                       f"if(between(t,{end:.4f},{release_end:.4f}),{ramp_up},{expression})))")
     return expression
+
+
+def mix_diagnostics(duration: float, regions: list[tuple[float, float]], music_duration: float,
+                    normal_db: float = -12, dialogue_db: float = -26, step: float = .1) -> dict:
+    speech_gains, outside_gains = [], []
+    time_value = 0.0
+    while time_value < min(duration, music_duration):
+        gain = duck_gain_at(time_value, regions, normal_db, dialogue_db)
+        if any(start <= time_value <= end for start, end in regions):
+            speech_gains.append(gain)
+        else:
+            outside_gains.append(gain)
+        time_value += step
+    average_db = lambda values: 20 * math.log10(max(sum(values) / len(values), 1e-9)) if values else None
+    return {"timeline_duration": duration, "speech_duration": sum(end - start for start, end in regions),
+            "ducked_duration": sum(end - start for start, end in regions),
+            "music_coverage": min(duration, music_duration), "duck_regions": len(regions),
+            "average_music_gain_db_during_speech": round(average_db(speech_gains), 3) if speech_gains else None,
+            "average_music_gain_db_outside_speech": round(average_db(outside_gains), 3) if outside_gains else None}

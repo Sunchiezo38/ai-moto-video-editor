@@ -117,12 +117,13 @@ def expand_range(start: float, end: float, source_duration: float, pre: float = 
 
 class FasterWhisperProvider:
     def __init__(self, model: str = "small", language: str = "ru", device: str = "auto",
-                 compute_type: str = "auto", download_root: Path | None = None):
-        from faster_whisper import WhisperModel
+                 compute_type: str = "auto", download_root: Path | None = None, batch_size: int = 8):
+        from faster_whisper import BatchedInferencePipeline, WhisperModel
         self.model_name = model
         self.language = language
         self.download_root = download_root
         self.allow_runtime_cpu_fallback = device == "auto"
+        self.batch_size = batch_size
         self.audio_cache = (download_root.parent / "audio") if download_root else Path("Result/cache/audio")
         if device == "auto":
             candidates = [("cuda", "float16"), ("cpu", "int8")]
@@ -134,13 +135,15 @@ class FasterWhisperProvider:
                 self.model = WhisperModel(model, device=selected_device, compute_type=selected_compute,
                                           download_root=str(download_root) if download_root else None)
                 self.device, self.compute_type = selected_device, selected_compute
+                self.pipeline = BatchedInferencePipeline(model=self.model)
                 break
             except Exception as exc:
                 error = exc
         else:
             raise RuntimeError(f"Unable to initialize faster-whisper: {error}")
 
-    def transcribe(self, source: Path, start: float = 0, end: float | None = None) -> TranscriptResult:
+    def transcribe(self, source: Path, start: float = 0, end: float | None = None,
+                   batched: bool = True) -> TranscriptResult:
         began = time.monotonic()
         input_path = source
         timestamp_offset = 0.0
@@ -159,17 +162,24 @@ class FasterWhisperProvider:
             timestamp_offset = start
         kwargs = dict(language=self.language, word_timestamps=True, vad_filter=True,
                       condition_on_previous_text=False, beam_size=5)
-        segments_iter, info = self.model.transcribe(str(input_path), **kwargs)
+        if batched:
+            segments_iter, info = self.pipeline.transcribe(str(input_path), batch_size=self.batch_size, **kwargs)
+        else:
+            segments_iter, info = self.model.transcribe(str(input_path), **kwargs)
         try:
             raw_segments = list(segments_iter)
         except RuntimeError as exc:
             if self.device != "cuda" or not self.allow_runtime_cpu_fallback:
                 raise
-            from faster_whisper import WhisperModel
+            from faster_whisper import BatchedInferencePipeline, WhisperModel
             self.device, self.compute_type = "cpu", "int8"
             self.model = WhisperModel(self.model_name, device="cpu", compute_type="int8",
                                       download_root=str(self.download_root) if self.download_root else None)
-            segments_iter, info = self.model.transcribe(str(input_path), **kwargs)
+            self.pipeline = BatchedInferencePipeline(model=self.model)
+            if batched:
+                segments_iter, info = self.pipeline.transcribe(str(input_path), batch_size=self.batch_size, **kwargs)
+            else:
+                segments_iter, info = self.model.transcribe(str(input_path), **kwargs)
             raw_segments = list(segments_iter)
         output: list[TranscriptSegment] = []
         for number, segment in enumerate(raw_segments):

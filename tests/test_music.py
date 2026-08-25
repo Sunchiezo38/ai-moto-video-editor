@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from src.audio_mix import db_to_gain, duck_gain_at, duck_volume_expression
+from src.audio_mix import db_to_gain, duck_gain_at, duck_volume_expression, mix_diagnostics
 from src.music_analyzer import discover_music, energy_valleys, snap_to_beat
 
 
@@ -37,3 +37,5 @@ def test_duck_envelope_has_soft_attack_release():
     assert duck_gain_at(1.5, regions) == pytest.approx(ducked)
     assert ducked < duck_gain_at(2.3, regions) < normal
     assert "between" in duck_volume_expression(regions)
+    diagnostics = mix_diagnostics(5, regions, 5)
+    assert diagnostics["average_music_gain_db_during_speech"] < diagnostics["average_music_gain_db_outside_speech"]

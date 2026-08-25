@@ -1,22 +1,20 @@
-Проект: AI Moto Video Editor
+Проект: AI Moto Video Editor v0.4
 
-Сделано:
-1. Настоящее локальное распознавание речи с timestamps и фильтрацией галлюцинаций.
-2. Смысловая классификация, объединение speech/video кандидатов и удаление дублей.
-3. Анализ реальной музыки и плавное приглушение на речи при сохранении оригинального звука.
-4. Многосегментный ролик из 16:44 реального исходника.
+Полная смена проиндексирована по звуку: 20 MP4, 03:03:19, 165.78 GB.
+Речь: 222 атомарных участка, 12:52, 1367 слов.
+Навигатор: 46 участков / 03:03, отделён от человеческого диалога.
+Delivery semantics: ресторан 4, клиент 2, передача заказа 1; спор/конфликт 2; личные комментарии 13.
 
-Протестировано: 19 unit-тестов; HEVC 4K; ASR; музыка; три selects; H.264/AAC final; A/V duration; loudness; кадры; resume.
-Запуск: см. README.md
-Highlights: Result/selects
-Final video: Result/final/final_video.mp4
-Review: Result/reports/final_review.txt
-Исходник: VID_20260819_160215_10_016.mp4 (00:00-16:44)
-Speech regions: 32; transcript words: 201
-Кандидаты: 23; подавлено дублей: 32; selects: 3
-Final: 02:32.54
-Музыка: 01:53.74, 135.999 BPM, 222 beats
-Duck regions: 22
-Первый прогон: 304.1 сек; resume/rerender: 9.3 сек
+LRV: 4 пары реально проверены по кадрам и безопасны; 16 metadata-only пар намеренно не включены. Один лишний LRV не сопоставлен. Измеренный benchmark длинной пары на одинаковых 60 сек: MP4 100.461 сек, LRV 1.625 сек, ускорение 61.822x.
 
-Пока не готово: точное отделение навигатора от человека, diarization, VLM, финальный loudnorm pass и прогон всей смены. CUDA-ASR переключился на CPU из-за отсутствия cublas64_12.dll.
+Рендер исправлен: 0 non-monotonic DTS warnings, AAC stereo 48 kHz, true two-pass loudnorm. Финал: 02:32.60, 510.38 MB, 26.76 Mbps, примерно -16.03 LUFS / -1.40 dBTP. Старый размер был около 722.6 MB.
+
+Тесты: 26 passed.
+Resume полного speech index: 0.458 сек, 20/20 cache hits.
+
+Final: Result/final/final_video.mp4
+Human review: Result/reports/human_review.txt
+Story diagnostics: Result/reports/story_diagnostics.txt
+Full-shift report: Result/reports/full_shift_performance.txt
+
+CUDA ASR пока не работает: в Windows отсутствуют cublas64_12.dll и cuDNN 9 DLL. CPU int8 работает. Исходники и музыка не изменялись.

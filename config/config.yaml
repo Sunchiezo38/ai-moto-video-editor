@@ -5,6 +5,7 @@ analysis:
   scene_threshold: 0.25
   silence_db: -38
   silence_duration: 0.6
+  use_lrv_proxy: validated_only
 speech:
   enabled: true
   provider: "faster-whisper"
@@ -37,5 +38,12 @@ music:
 render:
   width: 1920
   height: 1080
-  crf: 20
-  preset: medium
+  crf: 23
+  preset: veryfast
+  audio_sample_rate: 48000
+  audio_channels: 2
+  loudnorm:
+    enabled: true
+    integrated_lufs: -16
+    true_peak_db: -1.5
+    loudness_range: 11
