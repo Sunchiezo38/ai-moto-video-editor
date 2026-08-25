@@ -1,0 +1,9 @@
+{
+  "name": "moto_dynamic",
+  "seed": 20260826,
+  "source_audio_mode": "music_only",
+  "hard_cut_default": true,
+  "effect_budget": 1.0,
+  "speed_range": [0.8, 1.4],
+  "weights": {"interest": 1.0, "action": 1.0, "framing": 1.0, "semantic_fit": 0.25, "reuse_penalty": 0.55}
+}

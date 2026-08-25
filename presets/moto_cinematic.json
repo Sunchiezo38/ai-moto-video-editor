@@ -1,0 +1,8 @@
+{
+  "name": "moto_cinematic",
+  "seed": 20260827,
+  "source_audio_mode": "music_only",
+  "hard_cut_default": true,
+  "effect_budget": 0.6,
+  "prefer_long_slots": true
+}
