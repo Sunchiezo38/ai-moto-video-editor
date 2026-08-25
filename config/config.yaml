@@ -1,0 +1,24 @@
+input_folder: "G:\\DCIM\\Camera01"
+output_folder: "./Result"
+music_folder: "./music"
+analysis:
+  scene_threshold: 0.25
+  silence_db: -38
+  silence_duration: 0.6
+clips:
+  pre_roll_seconds: 2
+  post_roll_seconds: 2
+  minimum_seconds: 4
+  normal_max_seconds: 45
+  maximum_seconds: 90
+scoring:
+  minimum_interest_score: 35
+story:
+  target_duration_minutes: 12
+  preserve_chronology: true
+render:
+  width: 1920
+  height: 1080
+  crf: 20
+  preset: medium
+

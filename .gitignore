@@ -1,0 +1,15 @@
+*.mp4
+*.lrv
+*.insv
+*.wav
+*.flac
+*.mp3
+cache/
+Result/
+models/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.venv/
+
