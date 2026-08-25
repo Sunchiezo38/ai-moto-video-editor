@@ -34,9 +34,29 @@ def generate(media: MediaFile, nonsilent: list[Interval], scenes: list[float],
             if not reasons:
                 reasons = ["fallback coverage; no strong signals"]
             output.append(Candidate(media.path, media.name, base_offset + cursor, base_offset + end,
-                                    round(score, 2), reasons,
-                                    [{"start": base_offset + n.start, "end": base_offset + n.end} for n in nonsilent
-                                     if n.end > cursor and n.start < end]))
+                                    round(score, 2), reasons, [], event_type="road_normal",
+                                    tags=["visual_or_audio_activity"],
+                                    score_breakdown={"audio_activity": round(min(1.0, speech_seconds / 10), 3),
+                                                     "visual_novelty": round(min(1.0, scene_count / 5), 3)}))
             cursor = end
     return output
 
+
+def from_transcript(media: MediaFile, segment, semantic, pre_roll: float = 1.5,
+                    post_roll: float = 2.0) -> Candidate:
+    from .speech import expand_range
+    start, end = expand_range(segment.start, segment.end, media.duration, pre_roll, post_roll)
+    semantic_interest = semantic.confidence if semantic.accepted else 0.1
+    sustained = min(1.0, (segment.end - segment.start) / 12)
+    score = 35 + semantic_interest * 35 + segment.confidence * 15 + sustained * 15
+    if not segment.accepted:
+        score -= 25
+    breakdown = {"speech_semantic_interest": round(semantic_interest, 3),
+                 "speech_confidence": round(segment.confidence, 3),
+                 "sustained_interest": round(sustained, 3),
+                 "garbage_transcript_penalty": 1.0 if not segment.accepted else 0.0}
+    return Candidate(media.path, media.name, start, end, round(max(0, min(100, score)), 2),
+                     [f"speech: {segment.text[:100]}", f"semantic: {semantic.primary_type}"],
+                     [{"start": segment.start, "end": segment.end, "confidence": segment.confidence}],
+                     event_type=semantic.primary_type, tags=semantic.tags, score_breakdown=breakdown,
+                     transcript_refs=[segment.id], auto_reason="independent ASR speech discovery")

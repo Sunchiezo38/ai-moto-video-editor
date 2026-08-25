@@ -46,6 +46,12 @@ class Candidate:
     score: float
     reasons: list[str] = field(default_factory=list)
     speech_regions: list[dict[str, float]] = field(default_factory=list)
+    event_type: str = "unknown_interesting"
+    tags: list[str] = field(default_factory=list)
+    score_breakdown: dict[str, float] = field(default_factory=dict)
+    transcript_refs: list[str] = field(default_factory=list)
+    auto_reason: str = ""
+    auto_score_version: str = "content_score_v2"
     user_rating: str | None = None
     user_score: int | None = None
     user_note: str | None = None
@@ -65,4 +71,3 @@ def fps_value(raw: str) -> float:
         a, b = raw.split("/", 1)
         return float(a) / float(b)
     return float(raw)
-

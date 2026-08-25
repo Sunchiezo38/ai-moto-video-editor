@@ -5,6 +5,16 @@ analysis:
   scene_threshold: 0.25
   silence_db: -38
   silence_duration: 0.6
+speech:
+  enabled: true
+  provider: "faster-whisper"
+  model: "auto"
+  language: "ru"
+  word_timestamps: true
+  vad_filter: true
+  speech_pre_roll_sec: 1.5
+  speech_post_roll_sec: 2.0
+  max_dialogue_extension_sec: 45
 clips:
   pre_roll_seconds: 2
   post_roll_seconds: 2
@@ -16,9 +26,16 @@ scoring:
 story:
   target_duration_minutes: 12
   preserve_chronology: true
+music:
+  enabled: true
+  normal_gain_db: -12
+  dialogue_gain_db: -26
+  duck_attack_ms: 200
+  duck_release_ms: 700
+  beat_snap_max_ms: 150
+  loop: false
 render:
   width: 1920
   height: 1080
   crf: 20
   preset: medium
-

@@ -12,4 +12,6 @@ __pycache__/
 .pytest_cache/
 .env
 .venv/
-
+*.jpg
+*.png
+.hf-cache/

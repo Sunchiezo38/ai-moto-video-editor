@@ -1,16 +1,18 @@
 DATE: 2026-08-25
-PROJECT STATUS: First end-to-end development build complete
-DONE: Repository/environment/source audit; baseline pipeline; unit tests; limited real-input render; resume validation
-FILES CREATED: Python package, config, tests, README, reports
-FILES CHANGED: none before initialization
-ARCHITECTURE DECISIONS: read-only source; staged JSON outputs; FFmpeg subprocess boundary; explainable baseline scoring
-DEPENDENCIES: Python 3.11+, FFmpeg/FFprobe; pytest for tests
-TESTS: 4 passed; compileall passed; FFprobe output validation passed; visual frame inspected
-REAL INPUT TESTED: G:\DCIM\Camera01\VID_20260819_165618_10_020.mp4 (25.792 seconds, HEVC 4K + AAC)
-RESULT: Result/final/final_video.mp4; H.264 1920x1080 + AAC stereo; 25.814 seconds; 159026054 bytes
-PERFORMANCE: first end-to-end 36.9s; resume 0.4s; source inventory 20 MP4 / 10999.3s / 165781895381 bytes
-KNOWN ISSUES: nonsilent audio is only an activity proxy, not verified speech; no Whisper/event model/music analysis yet; output bitrate is high
-FAILED EXPERIMENTS: none
-CURRENT TASK: commit first verified development build
-NEXT STEPS: add Whisper/VAD semantics, dense event analysis, dedup, and music ducking
-LAST COMMIT: pending
+PROJECT STATUS: Semantic speech/music multi-minute development build complete
+BASE COMMIT: ee68d51
+NEW COMMIT: pending
+
+ENVIRONMENT: Python 3.13.7; FFmpeg 2026-07-09; RTX 2070 SUPER 8 GB; CTranslate2 sees CUDA. CUDA inference blocked by missing cublas64_12.dll; automatic CPU int8 fallback works. faster-whisper 1.2.1; librosa 0.11.0.
+SOURCE TESTED: G:\DCIM\Camera01\VID_20260819_160215_10_016.mp4
+SOURCE DURATION: 1003.97 seconds (16:43.97), HEVC 3840x2160 + AAC; read-only.
+ASR: faster-whisper small, CPU int8, Russian, word timestamps + VAD. 32 speech regions, 88.34s, 201 words, RTF 0.024. Navigation prompts and some road-noise errors remain.
+SEMANTICS: lexical_context_v1; embedding fallback disabled. Selected events: personal_commentary=2, unknown_dialogue=1. Labels are confidence signals.
+MUSIC: music\polovinka, Iseehell - Я думаю про тебя (Iseehell Pitch Up Remix).mp3; 113.737s; 135.999 BPM; 222 beats; librosa. Source unchanged; no loop.
+STORY: 23 merged candidates; 32 duplicates suppressed; 3 segments; 152.48s final; chronology preserved. Source ranges: 45.00-103.72, 450.00-495.00, 945.00-993.76.
+AUDIO: 22 duck intervals; -12dB normal / -26dB dialogue; 200ms attack / 700ms release; source audio coverage 100%; music coverage 113.737s. Measured -17.23 LUFS, -1.99 dBTP, LRA 9.40.
+PERFORMANCE: first full run 304.1s; resume/rerender 9.3s; cache avoids ASR and select transcode.
+TESTS: 19 passed; FFprobe H.264 1920x1080 + AAC stereo 48kHz; A/V durations differ <1ms; two frames visually inspected.
+FILES CHANGED: project/config/docs plus speech, semantics, dedup, music analyzer, audio mix, renderer and tests.
+KNOWN ISSUES: missing CUDA 12 cuBLAS; navigation discrimination; corrected non-monotonic AAC DTS at two concat boundaries; high bitrate; beat snap unused because selected cuts contain speech; no two-pass loudnorm render.
+NEXT BEST TASK: navigation/human discrimination, adaptive road/scenic candidates, NVENC benchmark, loudness normalization, multi-file story test.
