@@ -1,0 +1,18 @@
+{
+  "attention_weights": {
+    "structural": 0.24,
+    "multifamily": 0.18,
+    "phrase": 0.15,
+    "local_novelty": 0.18,
+    "energy_change": 0.08,
+    "section_role": 0.07,
+    "rarity": 0.10
+  },
+  "thresholds": {"a1": 0.16, "a2": 0.30, "a3": 0.55, "a4": 0.82},
+  "variants": {
+    "restrained": {"visible_per_minute": 16, "special_per_minute": 6, "subtle_refractory": 0.35, "visible_refractory": 0.80, "special_refractory": 2.5, "transition_refractory": 6.0},
+    "balanced": {"visible_per_minute": 25, "special_per_minute": 8, "subtle_refractory": 0.30, "visible_refractory": 0.60, "special_refractory": 2.0, "transition_refractory": 5.0},
+    "reactive": {"visible_per_minute": 35, "special_per_minute": 10, "subtle_refractory": 0.25, "visible_refractory": 0.35, "special_refractory": 1.5, "transition_refractory": 4.0}
+  },
+  "minimum_marker_snr_db": 6.0
+}

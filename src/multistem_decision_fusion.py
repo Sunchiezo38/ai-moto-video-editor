@@ -189,25 +189,29 @@ def _run(cmd:list[str])->None:
     if r.returncode: raise RuntimeError(r.stderr[-4000:])
 
 
-def render_simple_previs(track:Path,timeline:list[dict],duration:float,target:Path)->None:
+def render_simple_previs(track:Path,timeline:list[dict],duration:float,target:Path,debug:bool=False)->None:
     boundaries=sorted(set([0.0]+[x["time"] for x in timeline if x["action"] in {"CUT","TRANSITION"}]+[duration]))
     boundaries=[round(max(0,min(duration,x))*30)/30 for x in boundaries]; target.parent.mkdir(parents=True,exist_ok=True)
     work=target.parent/(target.stem+"_segments"); work.mkdir(parents=True,exist_ok=True); palette=["16213e","e94560","0f3460","2a9d8f","f4a261","6a4c93","0077b6","d62828"]
     segments=[]
     for i,(a,b) in enumerate(zip(boundaries,boundaries[1:])):
         frames=max(1,round((b-a)*30)); path=work/f"shot_{i:03}.mp4"
-        _run(["ffmpeg","-y","-f","lavfi","-i",f"color=c=0x{palette[i%len(palette)]}:s=1920x1080:r=30","-frames:v",str(frames),"-an","-c:v","libx264","-preset","ultrafast","-crf","24","-pix_fmt","yuv420p",str(path)]); segments.append(path)
+        _run(["ffmpeg","-y","-f","lavfi","-i",f"color=c=0x{palette[i%len(palette)]}:s=640x360:r=30","-frames:v",str(frames),"-an","-c:v","libx264","-threads","2","-preset","ultrafast","-crf","24","-pix_fmt","yuv420p",str(path)]); segments.append(path)
     listing=work/"concat.txt"; listing.write_text("\n".join("file '"+str(x.resolve()).replace("'","'\\''")+"'" for x in segments)+"\n",encoding="utf-8")
     base=work/"base.mp4"; _run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(listing),"-an","-c","copy",str(base)])
     filters=[]
     for item in timeline:
         t=item["time"]
-        if item["action"]=="EFFECT_ONLY": filters.append(f"drawbox=x=0:y=0:w=iw:h=ih:color=white@0.22:t=fill:enable='between(t,{t:.4f},{t+.07:.4f})'")
+        if item["action"] in {"EFFECT_ONLY","VISIBLE_EFFECT","SUBTLE_RESPONSE"}:
+            alpha=.24 if item["action"] in {"EFFECT_ONLY","VISIBLE_EFFECT"} else .10
+            duration_effect=.07 if item["action"] in {"EFFECT_ONLY","VISIBLE_EFFECT"} else .035
+            filters.append(f"drawbox=x=0:y=0:w=iw:h=ih:color=white@{alpha}:t=fill:enable='between(t,{t:.4f},{t+duration_effect:.4f})'")
         elif item["action"]=="TRANSITION":
             color="white@0.9" if item.get("transition")=="WHITE_FLASH" else "black@0.75"
             filters.append(f"drawbox=x=0:y=0:w=iw:h=ih:color={color}:t=fill:enable='between(t,{max(0,t-.067):.4f},{t+.067:.4f})'")
-    vf=",".join(filters) if filters else "null"
-    _run(["ffmpeg","-y","-i",str(base),"-i",str(track),"-vf",vf,"-map","0:v:0","-map","1:a:0","-c:v","libx264","-preset","veryfast","-crf","23","-c:a","aac","-b:a","192k","-t",f"{duration:.4f}","-movflags","+faststart",str(target)])
+    if debug: filters.append("drawbox=x=0:y=1010:w=iw:h=70:color=black@0.65:t=fill")
+    vf="scale=1920:1080:flags=neighbor"+(","+",".join(filters) if filters else "")
+    _run(["ffmpeg","-y","-i",str(base),"-i",str(track),"-vf",vf,"-map","0:v:0","-map","1:a:0","-c:v","libx264","-threads","4","-preset","veryfast","-crf","23","-c:a","aac","-b:a","192k","-t",f"{duration:.4f}","-movflags","+faststart",str(target)])
 
 
 def write_clicktrack(track:Path,timeline:list[dict],target:Path,sr=48000)->None:
