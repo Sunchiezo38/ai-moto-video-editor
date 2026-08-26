@@ -1,0 +1,27 @@
+{
+  "fusion_windows_ms": {
+    "section_boundary": 150,
+    "vocal_phrase_end": 180,
+    "drum_impact": 80,
+    "downbeat": 80,
+    "bass_entry": 100,
+    "texture_change": 200,
+    "default": 120
+  },
+  "weights": {
+    "section_boundary": 1.0,
+    "drop": 1.0,
+    "vocal_phrase_end": 0.9,
+    "drum_fill_end": 0.75,
+    "downbeat": 0.55,
+    "drum_impact": 0.45,
+    "bass_entry": 0.35,
+    "texture_change": 0.45,
+    "multistem_agreement": 0.8
+  },
+  "normal_min_shot_seconds": 1.0,
+  "preferred_min_shot_seconds": 1.3,
+  "intro_max_shot_seconds": 3.0,
+  "effect_refractory_seconds": 0.40,
+  "max_effects_per_second": 2.2
+}
