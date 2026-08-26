@@ -1,0 +1,8 @@
+{
+  "name": "aggressive",
+  "minimum_cut_seconds": 0.62,
+  "timing_modes": {"major": "PRE_HIT", "default": "ON_HIT"},
+  "pre_hit_offset_ms": -33,
+  "respond_to": ["IMPACT", "DRUM_FILL_END", "DROP", "VOCAL_PHRASE_END", "SECTION_START"],
+  "repeated_snare_policy": "EFFECT_ONLY"
+}

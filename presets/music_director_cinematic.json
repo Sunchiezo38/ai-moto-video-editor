@@ -1,0 +1,8 @@
+{
+  "name": "cinematic",
+  "minimum_cut_seconds": 1.5,
+  "timing_modes": {"major": "POST_HIT", "default": "ON_HIT"},
+  "pre_hit_offset_ms": 33,
+  "respond_to": ["DROP", "VOCAL_PHRASE_END", "SECTION_START"],
+  "repeated_snare_policy": "IGNORE"
+}
