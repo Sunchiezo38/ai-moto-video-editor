@@ -1,0 +1,9 @@
+# CUDA PyTorch is intentionally installed from the compatible PyTorch wheel
+# index, not from this generic requirements file. Verified runtime: 2.11.0+cu128.
+transformers==5.16.1
+accelerate==1.14.0
+safetensors==0.8.0
+Pillow==12.3.0
+opencv-python==5.0.0.92
+numpy==2.4.2
+scikit-learn==1.8.0

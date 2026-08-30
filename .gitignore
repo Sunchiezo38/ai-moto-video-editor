@@ -15,3 +15,5 @@ __pycache__/
 *.jpg
 *.png
 .hf-cache/
+.venv-vision/
+*.egg-info/
