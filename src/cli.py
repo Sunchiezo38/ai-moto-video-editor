@@ -5,6 +5,7 @@ from .core import ArtifactStore, SourceResolver
 from .editorial.config import validate_config
 from .editorial.storybeat import StoryBeatEngine, compare_cycle_plans, exact_subwindows
 from .editorial.renderer import render_hard_cut
+from .editorial.product import build_product_v2, render_product_v2
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog="moto"); sub=p.add_subparsers(dest="command",required=True)
@@ -23,7 +24,22 @@ def main(argv=None):
         if not review.exists():
             with review.open("w",newline="",encoding="utf-8") as f: csv.writer(f).writerow(["shot_id","decision","notes"])
         store.path("benchmark/BENCHMARK_REPORT.md").write_text("# Benchmark report\n\nHuman labels are required before AUTO_SHOT_KEEP_RATE is available.\n",encoding="utf-8")
+        plan_path=store.path("timelines/product_edit_plan_v2.json")
+        if not plan_path.exists(): raise RuntimeError("BENCHMARK_FAILED: product_edit_plan_v2.json missing")
+        plan=json.loads(plan_path.read_text(encoding="utf-8")); review=store.path("benchmark/shot_review_v2.csv")
+        with review.open("w",newline="",encoding="utf-8") as f:
+            w=csv.writer(f);w.writerow(["shot_id","music_start","music_end","story_beat","cycle","source_file","source_start","source_end","review_status","notes"]);w.writerows([[x["shot_id"],x["music_start"],x["music_end"],x["story_beat_id"],x["cycle_id"],x["source_file"],x["source_start"],x["source_end"],"",""] for x in plan["shots"]])
         print(f"GOLD TEMPLATE: {pth}"); print(f"REVIEW: {review}"); return 0
+    if a.command in {"story","music","plan","render","run"}:
+        data=build_product_v2(Path(root)); required={"story":["story/storybeats_product_v2.json","story/delivery_cycles_product_v2.json"],"music":["timelines/music_edit_contract_product_v2.json"],"plan":["timelines/product_edit_plan_v2.json"]}
+        for rel in required.get(a.command,[]):
+            if not store.path(rel).exists(): raise RuntimeError(f"{a.command.upper()}_FAILED: {rel} missing")
+        if a.command in {"render","run"}:
+            out=render_product_v2(Path(root),Path(a.source_root or "H:/Видосы с байка"))
+            if not out.exists() or out.stat().st_size<10000: raise RuntimeError("RENDER_FAILED: required MP4 missing")
+            subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","json",str(out)],check=True,stdout=subprocess.DEVNULL)
+        print(f"product core v2 command={a.command} beats={len(data['beats'])} cycles={len(data['cycles'])} shots={len(data['plan']['shots'])}")
+        return 0
     dataset=store.root/"Result/dataset/moments_v2_2.json"
     if a.command in {"analyze","story","plan","render","run"} and dataset.exists():
         moments=json.loads(dataset.read_text(encoding="utf-8"))["moments"]
