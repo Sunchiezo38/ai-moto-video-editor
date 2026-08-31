@@ -43,7 +43,8 @@ def intent_for(role:str,energy:float,index:int)->dict:
     else:
         level="HIGH" if energy>.72 else "MEDIUM" if energy>.38 else "LOW"
         shape="SUSTAINED" if level!="LOW" else "CALM_HOLD"
-        fam=("GENERIC_ROAD","ROAD_ACTION","SCENIC","DETAIL","HUMAN")[index%5]
+        # Semantic purpose is supplied by StoryPlan; never rotate categories by shot index.
+        fam="ANY_GOOD_VISUAL"
     return {"action_level":level,"motion_shape":shape,"content_family":fam}
 
 def freeze_timeline(actions:list[dict],duration:float)->dict:

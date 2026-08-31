@@ -1,5 +1,18 @@
 # AI Moto Video Editor
 
+## Product core
+
+The active product entry point is a single resumable CLI:
+
+```text
+python -m src.cli ingest|analyze|story|music|plan|render|benchmark|run
+```
+
+Contracts and artifact paths live in `src/core`; event-driven editorial planning is
+in `src/editorial`. Raw source media is read-only. Run `python -m src.cli benchmark` to
+create the human-label template and review CSV; `AUTO_SHOT_KEEP_RATE` is unavailable
+until a human reviews the generated shots.
+
 Production-oriented, resumable CLI pipeline that turns long action-camera footage from a motorcycle courier's workday into a chronological 16:9 delivery vlog. The semantic development build performs safe read-only ingest, FFprobe metadata indexing, independent full-audio ASR, lexical/context semantics, scene analysis, explainable multimodal scoring and deduplication, story selection, music analysis, VAD-driven ducking, and final rendering.
 
 ## Requirements

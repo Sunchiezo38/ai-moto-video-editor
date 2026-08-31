@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Moto shot review</title>
+<style>body{font:16px sans-serif;max-width:900px;margin:2rem auto}video{width:100%;background:#111}button{font-size:1.1rem;margin:.3rem;padding:.6rem 1.2rem}</style>
+<h1>Product shot review</h1><video id="v" controls></video><pre id="meta"></pre>
+<button onclick="mark('KEEP')">KEEP</button><button onclick="mark('REPLACE')">REPLACE</button><button onclick="mark('RETIME')">RETIME</button><button onclick="mark('SKIP')">SKIP</button>
+<script>
+let rows=[],i=0,reviews=[]; function show(){let r=rows[i];if(!r)return;v.src=r.clip||r.video||'';meta.textContent=`${i+1}/${rows.length}\nshot=${r.shot_id}\nmusic=${r.music_start||''}\nsource=${r.source_file||''} ${r.source_start||r.start||''}-${r.source_end||r.end||''}\nbeat=${r.beat_id||r.story_beat||''}\ncycle=${r.cycle_id||''}`}
+function mark(d){if(!rows[i])return;reviews.push({...rows[i],decision:d});i++;show();download()}
+function download(){let csv='shot_id,decision,notes\n'+reviews.map(x=>`${x.shot_id},${x.decision},`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='shot_review.csv';a.textContent='download latest review';document.body.append(a)}
+fetch('shot_review.json').then(x=>x.json()).then(x=>{rows=x;show()}).catch(()=>meta.textContent='Place shot_review.json next to this file.')
+</script>
