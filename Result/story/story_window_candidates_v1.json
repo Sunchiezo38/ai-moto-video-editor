@@ -1,0 +1,77 @@
+{
+  "windows": [
+    {
+      "global_start": 9508.0,
+      "global_end": 10834.0,
+      "duration": 1326.0,
+      "cycles": [
+        "cycle_002"
+      ],
+      "story_score": 0.8276,
+      "eligible_moments": 60,
+      "ride_moments": 51,
+      "story_human_moments": 9,
+      "hero_strong_moments": 10,
+      "window_id": "story_window_01"
+    },
+    {
+      "global_start": 21512.0,
+      "global_end": 23673.0,
+      "duration": 2161.0,
+      "cycles": [
+        "cycle_003"
+      ],
+      "story_score": 0.75,
+      "eligible_moments": 53,
+      "ride_moments": 47,
+      "story_human_moments": 6,
+      "hero_strong_moments": 5,
+      "window_id": "story_window_02"
+    },
+    {
+      "global_start": 21512.0,
+      "global_end": 24679.0,
+      "duration": 3167.0,
+      "cycles": [
+        "cycle_003",
+        "cycle_004"
+      ],
+      "story_score": 0.6335,
+      "eligible_moments": 86,
+      "ride_moments": 71,
+      "story_human_moments": 15,
+      "hero_strong_moments": 6,
+      "window_id": "story_window_03"
+    },
+    {
+      "global_start": 9508.0,
+      "global_end": 23673.0,
+      "duration": 14165.0,
+      "cycles": [
+        "cycle_002",
+        "cycle_003"
+      ],
+      "story_score": 0.6331,
+      "eligible_moments": 199,
+      "ride_moments": 184,
+      "story_human_moments": 15,
+      "hero_strong_moments": 23,
+      "window_id": "story_window_04"
+    },
+    {
+      "global_start": 2989.0,
+      "global_end": 10834.0,
+      "duration": 7845.0,
+      "cycles": [
+        "cycle_001",
+        "cycle_002"
+      ],
+      "story_score": 0.5948,
+      "eligible_moments": 255,
+      "ride_moments": 238,
+      "story_human_moments": 17,
+      "hero_strong_moments": 14,
+      "window_id": "story_window_05"
+    }
+  ]
+}

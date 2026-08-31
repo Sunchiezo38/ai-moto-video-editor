@@ -1,0 +1,15 @@
+{
+  "pickup_segments": 9,
+  "transit_segments": 33,
+  "dropoff_segments": 5,
+  "human_segments": 14,
+  "riding_segments": 33,
+  "chorus_riding_percent": 100.0,
+  "verse_riding_percent": 58.5,
+  "story_human_percent": 41.5,
+  "story_cycles_represented": [
+    "cycle_002"
+  ],
+  "cycle_completeness": 0.863,
+  "story_coherence_score": 0.925
+}

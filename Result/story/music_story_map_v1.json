@@ -1,0 +1,429 @@
+{
+  "schema_version": "1.0",
+  "timeline_hash": "3586941e60268dafca6afbf68c780ca58bbaf335544a4d95aa47f0b96f69131e",
+  "shots": [
+    {
+      "shot_id": "shot_001",
+      "start": 0.0,
+      "end": 2.4,
+      "section_role": "INTRO",
+      "role_confidence": 0.82,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_002",
+      "start": 2.4,
+      "end": 5.2966,
+      "section_role": "INTRO",
+      "role_confidence": 0.82,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_003",
+      "start": 5.2966,
+      "end": 7.2265,
+      "section_role": "CHORUS",
+      "role_confidence": 0.82,
+      "boundary_intent": "STRUCTURAL_RESET",
+      "transition_duration_frames": 6
+    },
+    {
+      "shot_id": "shot_004",
+      "start": 7.2265,
+      "end": 9.4393,
+      "section_role": "CHORUS",
+      "role_confidence": 0.82,
+      "boundary_intent": "STRUCTURAL_RESET",
+      "transition_duration_frames": 6
+    },
+    {
+      "shot_id": "shot_005",
+      "start": 9.4393,
+      "end": 11.6521,
+      "section_role": "CHORUS",
+      "role_confidence": 0.82,
+      "boundary_intent": "STRUCTURAL_RESET",
+      "transition_duration_frames": 6
+    },
+    {
+      "shot_id": "shot_006",
+      "start": 11.6521,
+      "end": 13.7809,
+      "section_role": "CHORUS",
+      "role_confidence": 0.82,
+      "boundary_intent": "STRUCTURAL_RESET",
+      "transition_duration_frames": 6
+    },
+    {
+      "shot_id": "shot_007",
+      "start": 13.7809,
+      "end": 16.0776,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_008",
+      "start": 16.0776,
+      "end": 18.2904,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_009",
+      "start": 18.2904,
+      "end": 20.5032,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_010",
+      "start": 20.5032,
+      "end": 23.158,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_011",
+      "start": 23.158,
+      "end": 25.8559,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_012",
+      "start": 25.8559,
+      "end": 28.4677,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_013",
+      "start": 28.4677,
+      "end": 31.1844,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_014",
+      "start": 31.1844,
+      "end": 33.8677,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_015",
+      "start": 33.8677,
+      "end": 35.7735,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_016",
+      "start": 35.7735,
+      "end": 38.3129,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_017",
+      "start": 38.3129,
+      "end": 40.0748,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_018",
+      "start": 40.0748,
+      "end": 43.0143,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_019",
+      "start": 43.0143,
+      "end": 46.0032,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_020",
+      "start": 46.0032,
+      "end": 49.0613,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_021",
+      "start": 49.0613,
+      "end": 52.6046,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_022",
+      "start": 52.6046,
+      "end": 56.2058,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_023",
+      "start": 56.2058,
+      "end": 59.8378,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_024",
+      "start": 59.8378,
+      "end": 62.7839,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_025",
+      "start": 62.7839,
+      "end": 65.0758,
+      "section_role": "CHORUS",
+      "role_confidence": 0.82,
+      "boundary_intent": "STRUCTURAL_RESET",
+      "transition_duration_frames": 6
+    },
+    {
+      "shot_id": "shot_026",
+      "start": 65.0758,
+      "end": 67.0824,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "STRUCTURAL_RESET",
+      "transition_duration_frames": 6
+    },
+    {
+      "shot_id": "shot_027",
+      "start": 67.0824,
+      "end": 69.9385,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_028",
+      "start": 69.9385,
+      "end": 71.68,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_029",
+      "start": 71.68,
+      "end": 74.1645,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_030",
+      "start": 74.1645,
+      "end": 77.6774,
+      "section_role": "CHORUS",
+      "role_confidence": 0.82,
+      "boundary_intent": "STRUCTURAL_RESET",
+      "transition_duration_frames": 6
+    },
+    {
+      "shot_id": "shot_031",
+      "start": 77.6774,
+      "end": 79.4454,
+      "section_role": "CHORUS",
+      "role_confidence": 0.82,
+      "boundary_intent": "STRUCTURAL_RESET",
+      "transition_duration_frames": 6
+    },
+    {
+      "shot_id": "shot_032",
+      "start": 79.4454,
+      "end": 81.2698,
+      "section_role": "CHORUS",
+      "role_confidence": 0.82,
+      "boundary_intent": "STRUCTURAL_RESET",
+      "transition_duration_frames": 6
+    },
+    {
+      "shot_id": "shot_033",
+      "start": 81.2698,
+      "end": 83.4678,
+      "section_role": "CHORUS",
+      "role_confidence": 0.82,
+      "boundary_intent": "STRUCTURAL_RESET",
+      "transition_duration_frames": 6
+    },
+    {
+      "shot_id": "shot_034",
+      "start": 83.4678,
+      "end": 86.1835,
+      "section_role": "FINAL_CHORUS",
+      "role_confidence": 0.82,
+      "boundary_intent": "STRUCTURAL_RESET",
+      "transition_duration_frames": 6
+    },
+    {
+      "shot_id": "shot_035",
+      "start": 86.1835,
+      "end": 88.468,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_036",
+      "start": 88.468,
+      "end": 89.7822,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_037",
+      "start": 89.7822,
+      "end": 90.9293,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_038",
+      "start": 90.9293,
+      "end": 92.0903,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_039",
+      "start": 92.0903,
+      "end": 94.2034,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_040",
+      "start": 94.2034,
+      "end": 96.9665,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_041",
+      "start": 96.9665,
+      "end": 99.3117,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_042",
+      "start": 99.3117,
+      "end": 100.5806,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_043",
+      "start": 100.5806,
+      "end": 102.3995,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_044",
+      "start": 102.3995,
+      "end": 104.2238,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_045",
+      "start": 104.2238,
+      "end": 105.9274,
+      "section_role": "VERSE",
+      "role_confidence": 0.7,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_046",
+      "start": 105.9274,
+      "end": 109.8323,
+      "section_role": "OUTRO",
+      "role_confidence": 0.82,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    },
+    {
+      "shot_id": "shot_047",
+      "start": 109.8323,
+      "end": 113.7371,
+      "section_role": "OUTRO",
+      "role_confidence": 0.82,
+      "boundary_intent": "CONTINUITY_CUT",
+      "transition_duration_frames": 0
+    }
+  ]
+}

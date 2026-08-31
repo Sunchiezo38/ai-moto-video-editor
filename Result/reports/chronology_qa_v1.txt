@@ -1,0 +1,15 @@
+{
+  "reverse_time_jumps": 0,
+  "reverse_cycle_phase": 0,
+  "out_of_window_shots": 0,
+  "unknown_chronology_shots": 0,
+  "largest_forward_skip": 201.993,
+  "median_forward_skip": 9.536,
+  "cycles_represented": [
+    "cycle_002"
+  ],
+  "cycle_order": [
+    "cycle_002"
+  ],
+  "status": "PASS"
+}
