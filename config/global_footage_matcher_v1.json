@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "seed": 2201,
+  "beam_width": 28,
+  "candidates_per_shot": 28,
+  "eligibility": {
+    "minimum_framing": 0.42,
+    "minimum_technical": 0.55,
+    "maximum_bad_angle": 0.68,
+    "maximum_camera_adjustment": 0.70
+  },
+  "weights": {
+    "QUALITY_FIRST": {"visual_quality": 1.35, "framing_quality": 1.45, "motion_shape_fit": 0.75, "action_level_fit": 0.65, "semantic_family_fit": 0.70, "apex_alignment": 0.65, "novelty": 0.85, "rarity": 0.25, "source_context_quality": 0.70, "tier_quality": 0.90, "diversity": 0.75},
+    "ACTION_BALANCED": {"visual_quality": 1.00, "framing_quality": 1.05, "motion_shape_fit": 1.20, "action_level_fit": 1.35, "semantic_family_fit": 0.80, "apex_alignment": 1.15, "novelty": 0.55, "rarity": 0.35, "source_context_quality": 0.55, "tier_quality": 1.00, "diversity": 0.70},
+    "CINEMATIC_DIVERSE": {"visual_quality": 1.10, "framing_quality": 1.20, "motion_shape_fit": 0.85, "action_level_fit": 0.75, "semantic_family_fit": 1.05, "apex_alignment": 0.75, "novelty": 1.20, "rarity": 0.60, "source_context_quality": 0.65, "tier_quality": 0.80, "diversity": 1.40}
+  },
+  "penalties": {"duplicate_adjacent": 0.30, "same_source_adjacent": 0.12, "same_semantic_run": 0.08, "near_duplicate_adjacent": 0.22, "moment_reuse": 0.25, "subwindow_overlap": 0.40, "hero_consumed_by_normal": 0.14, "direction_conflict": 0.06},
+  "thresholds": {"weak_score": 0.48, "strong_mean_score": 0.63, "credible_mean_score": 0.52}
+}
