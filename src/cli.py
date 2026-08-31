@@ -2,6 +2,8 @@ from __future__ import annotations
 import argparse, csv
 from pathlib import Path
 from .core import ArtifactStore
+from .editorial.config import validate_config
+import json
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog="moto"); sub=p.add_subparsers(dest="command",required=True)
@@ -10,6 +12,8 @@ def main(argv=None):
         child.add_argument("--root",default=None); child.add_argument("--source-root",default=None); child.add_argument("--output",default=None)
     p.add_argument("--root",default="."); p.add_argument("--source-root"); p.add_argument("--output",default="Result")
     a=p.parse_args(argv); root=a.root or "."; output=a.output or "Result"; store=ArtifactStore(root,output,a.source_root)
+    config=Path(root)/"config/global_footage_matcher_v1.json"
+    if config.exists(): validate_config(json.loads(config.read_text(encoding="utf-8")))
     if a.command=="benchmark":
         pth=store.path("benchmark/gold_labels.csv"); pth.parent.mkdir(parents=True,exist_ok=True)
         if not pth.exists():
