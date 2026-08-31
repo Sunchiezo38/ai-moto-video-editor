@@ -1,0 +1,1044 @@
+{
+  "schema_version": "1.0",
+  "source": "Result/music/editorial_action_timeline_v5.json",
+  "lock": "Result/music/music_timeline_v5_lock.json",
+  "duration": 113.7371,
+  "cut_count": 46,
+  "shots": [
+    {
+      "shot_id": "shot_001",
+      "start": 0.0,
+      "end": 2.4,
+      "duration": 2.4,
+      "phrase": "phrase_001",
+      "phrase_role": "BUILD",
+      "motif": "PREDROP",
+      "energy": 0.62,
+      "cut_reasons": [
+        "PACING_PLANNED"
+      ],
+      "transition_in": "NONE",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "RISING",
+      "requirement_tier": "STRONG_PREFERRED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "RISING",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_002",
+      "start": 2.4,
+      "end": 5.2966,
+      "duration": 2.8966,
+      "phrase": "phrase_001",
+      "phrase_role": "BUILD",
+      "motif": "PREDROP",
+      "energy": 0.62,
+      "cut_reasons": [
+        "PACING_PLANNED"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "RISING",
+      "requirement_tier": "STRONG_PREFERRED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "RISING",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_003",
+      "start": 5.2966,
+      "end": 7.2265,
+      "duration": 1.9299,
+      "phrase": "phrase_002",
+      "phrase_role": "DROP_RESET",
+      "motif": "DROP_RESET",
+      "energy": 1.0,
+      "cut_reasons": [
+        "DROP_SECTION_RESET"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "WHITE_FLASH",
+      "internal_action_shape": "IMPACT_START",
+      "requirement_tier": "HERO_REQUIRED",
+      "visual_intent": {
+        "action_level": "HERO",
+        "motion_shape": "IMPACT_START",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_004",
+      "start": 7.2265,
+      "end": 9.4393,
+      "duration": 2.2128,
+      "phrase": "phrase_002",
+      "phrase_role": "DROP_RESET",
+      "motif": "DROP_RESET",
+      "energy": 0.82,
+      "cut_reasons": [
+        "PACING_REFRESH"
+      ],
+      "transition_in": "WHITE_FLASH",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "IMPACT_START",
+      "requirement_tier": "HERO_REQUIRED",
+      "visual_intent": {
+        "action_level": "HERO",
+        "motion_shape": "IMPACT_START",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_005",
+      "start": 9.4393,
+      "end": 11.6521,
+      "duration": 2.2128,
+      "phrase": "phrase_002",
+      "phrase_role": "DROP_RESET",
+      "motif": "DROP_RESET",
+      "energy": 0.82,
+      "cut_reasons": [
+        "PACING_PLANNED"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "IMPACT_START",
+      "requirement_tier": "HERO_REQUIRED",
+      "visual_intent": {
+        "action_level": "HERO",
+        "motion_shape": "IMPACT_START",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_006",
+      "start": 11.6521,
+      "end": 13.7809,
+      "duration": 2.1288,
+      "phrase": "phrase_002",
+      "phrase_role": "DROP_RESET",
+      "motif": "DROP_RESET",
+      "energy": 0.1312,
+      "cut_reasons": [
+        "LOCAL_NOVELTY"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "IMPACT_START",
+      "requirement_tier": "HERO_REQUIRED",
+      "visual_intent": {
+        "action_level": "HERO",
+        "motion_shape": "IMPACT_START",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_007",
+      "start": 13.7809,
+      "end": 16.0776,
+      "duration": 2.2967,
+      "phrase": "phrase_003",
+      "phrase_role": "FILL_RELEASE",
+      "motif": "FILL_RELEASE",
+      "energy": 0.62,
+      "cut_reasons": [
+        "PACING_PLANNED"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "RELEASE",
+      "requirement_tier": "STRONG_PREFERRED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "RELEASE",
+        "content_family": "ANY_GOOD_VISUAL"
+      }
+    },
+    {
+      "shot_id": "shot_008",
+      "start": 16.0776,
+      "end": 18.2904,
+      "duration": 2.2128,
+      "phrase": "phrase_003",
+      "phrase_role": "FILL_RELEASE",
+      "motif": "FILL_RELEASE",
+      "energy": 0.62,
+      "cut_reasons": [
+        "PACING_REFRESH"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "RELEASE",
+      "requirement_tier": "STRONG_PREFERRED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "RELEASE",
+        "content_family": "ANY_GOOD_VISUAL"
+      }
+    },
+    {
+      "shot_id": "shot_009",
+      "start": 18.2904,
+      "end": 20.5032,
+      "duration": 2.2128,
+      "phrase": "phrase_003",
+      "phrase_role": "FILL_RELEASE",
+      "motif": "FILL_RELEASE",
+      "energy": 1.0,
+      "cut_reasons": [
+        "DRUM_FILL_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "RELEASE",
+      "requirement_tier": "STRONG_PREFERRED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "RELEASE",
+        "content_family": "ANY_GOOD_VISUAL"
+      }
+    },
+    {
+      "shot_id": "shot_010",
+      "start": 20.5032,
+      "end": 23.158,
+      "duration": 2.6548,
+      "phrase": "phrase_004",
+      "phrase_role": "GROOVE",
+      "motif": "VOCAL_HOLD_RELEASE",
+      "energy": 0.38,
+      "cut_reasons": [
+        "PACING_REFRESH"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "HUMAN"
+      }
+    },
+    {
+      "shot_id": "shot_011",
+      "start": 23.158,
+      "end": 25.8559,
+      "duration": 2.6979,
+      "phrase": "phrase_004",
+      "phrase_role": "GROOVE",
+      "motif": "VOCAL_HOLD_RELEASE",
+      "energy": 0.5224,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "SUSTAINED",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "MEDIUM",
+        "motion_shape": "SUSTAINED",
+        "content_family": "GENERIC_ROAD"
+      }
+    },
+    {
+      "shot_id": "shot_012",
+      "start": 25.8559,
+      "end": 28.4677,
+      "duration": 2.6118,
+      "phrase": "phrase_005",
+      "phrase_role": "GROOVE",
+      "motif": "LONG_HOLD",
+      "energy": 0.38,
+      "cut_reasons": [
+        "PACING_PLANNED"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_013",
+      "start": 28.4677,
+      "end": 31.1844,
+      "duration": 2.7167,
+      "phrase": "phrase_005",
+      "phrase_role": "GROOVE",
+      "motif": "LONG_HOLD",
+      "energy": 0.2827,
+      "cut_reasons": [
+        "MULTISTEM_DOWNBEAT_CONVERGENCE"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "SCENIC"
+      }
+    },
+    {
+      "shot_id": "shot_014",
+      "start": 31.1844,
+      "end": 33.8677,
+      "duration": 2.6833,
+      "phrase": "phrase_005",
+      "phrase_role": "GROOVE",
+      "motif": "LONG_HOLD",
+      "energy": 0.2199,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "DETAIL"
+      }
+    },
+    {
+      "shot_id": "shot_015",
+      "start": 33.8677,
+      "end": 35.7735,
+      "duration": 1.9058,
+      "phrase": "phrase_005",
+      "phrase_role": "GROOVE",
+      "motif": "LONG_HOLD",
+      "energy": 1.0,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "SUSTAINED",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "SUSTAINED",
+        "content_family": "HUMAN"
+      }
+    },
+    {
+      "shot_id": "shot_016",
+      "start": 35.7735,
+      "end": 38.3129,
+      "duration": 2.5394,
+      "phrase": "phrase_006",
+      "phrase_role": "FILL_RELEASE",
+      "motif": "VOCAL_HOLD_RELEASE",
+      "energy": 0.62,
+      "cut_reasons": [
+        "DRUM_FILL_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "RELEASE",
+      "requirement_tier": "STRONG_PREFERRED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "RELEASE",
+        "content_family": "ANY_GOOD_VISUAL"
+      }
+    },
+    {
+      "shot_id": "shot_017",
+      "start": 38.3129,
+      "end": 40.0748,
+      "duration": 1.7619,
+      "phrase": "phrase_006",
+      "phrase_role": "GROOVE",
+      "motif": "VOCAL_HOLD_RELEASE",
+      "energy": 0.1994,
+      "cut_reasons": [
+        "MULTISTEM_DOWNBEAT_CONVERGENCE"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_018",
+      "start": 40.0748,
+      "end": 43.0143,
+      "duration": 2.9395,
+      "phrase": "phrase_006",
+      "phrase_role": "GROOVE",
+      "motif": "VOCAL_HOLD_RELEASE",
+      "energy": 1.0,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "SUSTAINED",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "SUSTAINED",
+        "content_family": "SCENIC"
+      }
+    },
+    {
+      "shot_id": "shot_019",
+      "start": 43.0143,
+      "end": 46.0032,
+      "duration": 2.9889,
+      "phrase": "phrase_007",
+      "phrase_role": "GROOVE",
+      "motif": "LONG_HOLD",
+      "energy": 1.0,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "SUSTAINED",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "SUSTAINED",
+        "content_family": "DETAIL"
+      }
+    },
+    {
+      "shot_id": "shot_020",
+      "start": 46.0032,
+      "end": 49.0613,
+      "duration": 3.0581,
+      "phrase": "phrase_007",
+      "phrase_role": "FILL_RELEASE",
+      "motif": "LONG_HOLD",
+      "energy": 0.1678,
+      "cut_reasons": [
+        "DRUM_FILL_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "RELEASE",
+      "requirement_tier": "STRONG_PREFERRED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "RELEASE",
+        "content_family": "ANY_GOOD_VISUAL"
+      }
+    },
+    {
+      "shot_id": "shot_021",
+      "start": 49.0613,
+      "end": 52.6046,
+      "duration": 3.5433,
+      "phrase": "phrase_008",
+      "phrase_role": "FILL_RELEASE",
+      "motif": "VOCAL_HOLD_RELEASE",
+      "energy": 0.5237,
+      "cut_reasons": [
+        "DRUM_FILL_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "RELEASE",
+      "requirement_tier": "STRONG_PREFERRED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "RELEASE",
+        "content_family": "ANY_GOOD_VISUAL"
+      }
+    },
+    {
+      "shot_id": "shot_022",
+      "start": 52.6046,
+      "end": 56.2058,
+      "duration": 3.6012,
+      "phrase": "phrase_008",
+      "phrase_role": "GROOVE",
+      "motif": "VOCAL_HOLD_RELEASE",
+      "energy": 1.0,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "SUSTAINED",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "SUSTAINED",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_023",
+      "start": 56.2058,
+      "end": 59.8378,
+      "duration": 3.632,
+      "phrase": "phrase_009",
+      "phrase_role": "FILL_RELEASE",
+      "motif": "LONG_HOLD",
+      "energy": 0.4239,
+      "cut_reasons": [
+        "DRUM_FILL_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "RELEASE",
+      "requirement_tier": "STRONG_PREFERRED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "RELEASE",
+        "content_family": "ANY_GOOD_VISUAL"
+      }
+    },
+    {
+      "shot_id": "shot_024",
+      "start": 59.8378,
+      "end": 62.7839,
+      "duration": 2.9461,
+      "phrase": "phrase_009",
+      "phrase_role": "GROOVE",
+      "motif": "LONG_HOLD",
+      "energy": 1.0,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "SUSTAINED",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "SUSTAINED",
+        "content_family": "DETAIL"
+      }
+    },
+    {
+      "shot_id": "shot_025",
+      "start": 62.7839,
+      "end": 65.0758,
+      "duration": 2.2919,
+      "phrase": "phrase_010",
+      "phrase_role": "DROP_RESET",
+      "motif": "VOCAL_HOLD_RELEASE",
+      "energy": 1.0,
+      "cut_reasons": [
+        "DROP_SECTION_RESET"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "BLUR_CUT",
+      "internal_action_shape": "IMPACT_START",
+      "requirement_tier": "HERO_REQUIRED",
+      "visual_intent": {
+        "action_level": "HERO",
+        "motion_shape": "IMPACT_START",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_026",
+      "start": 65.0758,
+      "end": 67.0824,
+      "duration": 2.0066,
+      "phrase": "phrase_011",
+      "phrase_role": "GROOVE",
+      "motif": "LONG_HOLD",
+      "energy": 0.1673,
+      "cut_reasons": [
+        "LOCAL_NOVELTY"
+      ],
+      "transition_in": "BLUR_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "GENERIC_ROAD"
+      }
+    },
+    {
+      "shot_id": "shot_027",
+      "start": 67.0824,
+      "end": 69.9385,
+      "duration": 2.8561,
+      "phrase": "phrase_011",
+      "phrase_role": "GROOVE",
+      "motif": "LONG_HOLD",
+      "energy": 0.3336,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_028",
+      "start": 69.9385,
+      "end": 71.68,
+      "duration": 1.7415,
+      "phrase": "phrase_011",
+      "phrase_role": "GROOVE",
+      "motif": "LONG_HOLD",
+      "energy": 0.3227,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "SCENIC"
+      }
+    },
+    {
+      "shot_id": "shot_029",
+      "start": 71.68,
+      "end": 74.1645,
+      "duration": 2.4845,
+      "phrase": "phrase_012",
+      "phrase_role": "GROOVE",
+      "motif": "TWO_TWO",
+      "energy": 0.1966,
+      "cut_reasons": [
+        "LOCAL_NOVELTY"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "DETAIL"
+      }
+    },
+    {
+      "shot_id": "shot_030",
+      "start": 74.1645,
+      "end": 77.6774,
+      "duration": 3.5129,
+      "phrase": "phrase_013",
+      "phrase_role": "DROP_RESET",
+      "motif": "BREAK",
+      "energy": 0.86,
+      "cut_reasons": [
+        "DROP_SECTION_RESET"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "IMPACT_START",
+      "requirement_tier": "HERO_REQUIRED",
+      "visual_intent": {
+        "action_level": "HERO",
+        "motion_shape": "IMPACT_START",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_031",
+      "start": 77.6774,
+      "end": 79.4454,
+      "duration": 1.768,
+      "phrase": "phrase_013",
+      "phrase_role": "DROP_RESET",
+      "motif": "BREAK",
+      "energy": 1.0,
+      "cut_reasons": [
+        "DROP_SECTION_RESET"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "ZOOM_THROUGH",
+      "internal_action_shape": "IMPACT_START",
+      "requirement_tier": "HERO_REQUIRED",
+      "visual_intent": {
+        "action_level": "HERO",
+        "motion_shape": "IMPACT_START",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_032",
+      "start": 79.4454,
+      "end": 81.2698,
+      "duration": 1.8244,
+      "phrase": "phrase_014",
+      "phrase_role": "DROP_RESET",
+      "motif": "DROP_RESET",
+      "energy": 0.2672,
+      "cut_reasons": [
+        "MULTISTEM_DOWNBEAT_CONVERGENCE"
+      ],
+      "transition_in": "ZOOM_THROUGH",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "IMPACT_START",
+      "requirement_tier": "HERO_REQUIRED",
+      "visual_intent": {
+        "action_level": "HERO",
+        "motion_shape": "IMPACT_START",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_033",
+      "start": 81.2698,
+      "end": 83.4678,
+      "duration": 2.198,
+      "phrase": "phrase_014",
+      "phrase_role": "DROP_RESET",
+      "motif": "DROP_RESET",
+      "energy": 0.1916,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "IMPACT_START",
+      "requirement_tier": "HERO_REQUIRED",
+      "visual_intent": {
+        "action_level": "HERO",
+        "motion_shape": "IMPACT_START",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_034",
+      "start": 83.4678,
+      "end": 86.1835,
+      "duration": 2.7157,
+      "phrase": "phrase_014",
+      "phrase_role": "DROP_RESET",
+      "motif": "DROP_RESET",
+      "energy": 0.5652,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "IMPACT_START",
+      "requirement_tier": "HERO_REQUIRED",
+      "visual_intent": {
+        "action_level": "HERO",
+        "motion_shape": "IMPACT_START",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_035",
+      "start": 86.1835,
+      "end": 88.468,
+      "duration": 2.2845,
+      "phrase": "phrase_015",
+      "phrase_role": "GROOVE",
+      "motif": "PEAK_BURST",
+      "energy": 0.1456,
+      "cut_reasons": [
+        "MULTISTEM_DOWNBEAT_CONVERGENCE"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "HUMAN"
+      }
+    },
+    {
+      "shot_id": "shot_036",
+      "start": 88.468,
+      "end": 89.7822,
+      "duration": 1.3142,
+      "phrase": "phrase_015",
+      "phrase_role": "GROOVE",
+      "motif": "PEAK_BURST",
+      "energy": 1.0,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "SUSTAINED",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "SUSTAINED",
+        "content_family": "GENERIC_ROAD"
+      }
+    },
+    {
+      "shot_id": "shot_037",
+      "start": 89.7822,
+      "end": 90.9293,
+      "duration": 1.1471,
+      "phrase": "phrase_015",
+      "phrase_role": "GROOVE",
+      "motif": "PEAK_BURST",
+      "energy": 1.0,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "SUSTAINED",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "SUSTAINED",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_038",
+      "start": 90.9293,
+      "end": 92.0903,
+      "duration": 1.161,
+      "phrase": "phrase_015",
+      "phrase_role": "GROOVE",
+      "motif": "PEAK_BURST",
+      "energy": 0.9904,
+      "cut_reasons": [
+        "MULTISTEM_DOWNBEAT_CONVERGENCE"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "SUSTAINED",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "SUSTAINED",
+        "content_family": "SCENIC"
+      }
+    },
+    {
+      "shot_id": "shot_039",
+      "start": 92.0903,
+      "end": 94.2034,
+      "duration": 2.1131,
+      "phrase": "phrase_016",
+      "phrase_role": "GROOVE",
+      "motif": "ONE_ONE_ONE_ONE",
+      "energy": 0.2139,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "DETAIL"
+      }
+    },
+    {
+      "shot_id": "shot_040",
+      "start": 94.2034,
+      "end": 96.9665,
+      "duration": 2.7631,
+      "phrase": "phrase_016",
+      "phrase_role": "GROOVE",
+      "motif": "ONE_ONE_ONE_ONE",
+      "energy": 1.0,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "SUSTAINED",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "SUSTAINED",
+        "content_family": "HUMAN"
+      }
+    },
+    {
+      "shot_id": "shot_041",
+      "start": 96.9665,
+      "end": 99.3117,
+      "duration": 2.3452,
+      "phrase": "phrase_016",
+      "phrase_role": "GROOVE",
+      "motif": "ONE_ONE_ONE_ONE",
+      "energy": 0.143,
+      "cut_reasons": [
+        "MULTISTEM_DOWNBEAT_CONVERGENCE"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "GENERIC_ROAD"
+      }
+    },
+    {
+      "shot_id": "shot_042",
+      "start": 99.3117,
+      "end": 100.5806,
+      "duration": 1.2689,
+      "phrase": "phrase_016",
+      "phrase_role": "GROOVE",
+      "motif": "ONE_ONE_ONE_ONE",
+      "energy": 0.4241,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "SUSTAINED",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "MEDIUM",
+        "motion_shape": "SUSTAINED",
+        "content_family": "ROAD_ACTION"
+      }
+    },
+    {
+      "shot_id": "shot_043",
+      "start": 100.5806,
+      "end": 102.3995,
+      "duration": 1.8189,
+      "phrase": "phrase_017",
+      "phrase_role": "GROOVE",
+      "motif": "PEAK_BURST",
+      "energy": 0.38,
+      "cut_reasons": [
+        "PACING_PLANNED"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "SCENIC"
+      }
+    },
+    {
+      "shot_id": "shot_044",
+      "start": 102.3995,
+      "end": 104.2238,
+      "duration": 1.8243,
+      "phrase": "phrase_017",
+      "phrase_role": "GROOVE",
+      "motif": "PEAK_BURST",
+      "energy": 1.0,
+      "cut_reasons": [
+        "VOCAL_PHRASE_END"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "SUSTAINED",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "HIGH",
+        "motion_shape": "SUSTAINED",
+        "content_family": "DETAIL"
+      }
+    },
+    {
+      "shot_id": "shot_045",
+      "start": 104.2238,
+      "end": 105.9274,
+      "duration": 1.7036,
+      "phrase": "phrase_017",
+      "phrase_role": "GROOVE",
+      "motif": "PEAK_BURST",
+      "energy": 0.38,
+      "cut_reasons": [
+        "PACING_PLANNED"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "GOOD_USABLE_ALLOWED",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "HUMAN"
+      }
+    },
+    {
+      "shot_id": "shot_046",
+      "start": 105.9274,
+      "end": 109.8323,
+      "duration": 3.9049,
+      "phrase": "phrase_018",
+      "phrase_role": "BREAK",
+      "motif": "BREAK",
+      "energy": 0.38,
+      "cut_reasons": [
+        "PACING_REFRESH"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "HARD_CUT",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "FLEXIBLE_BRIDGE",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "SCENIC"
+      }
+    },
+    {
+      "shot_id": "shot_047",
+      "start": 109.8323,
+      "end": 113.7371,
+      "duration": 3.9048,
+      "phrase": "phrase_018",
+      "phrase_role": "BREAK",
+      "motif": "BREAK",
+      "energy": 0.38,
+      "cut_reasons": [
+        "PACING_REFRESH"
+      ],
+      "transition_in": "HARD_CUT",
+      "transition_out": "NONE",
+      "internal_action_shape": "CALM_HOLD",
+      "requirement_tier": "FLEXIBLE_BRIDGE",
+      "visual_intent": {
+        "action_level": "LOW",
+        "motion_shape": "CALM_HOLD",
+        "content_family": "SCENIC"
+      }
+    }
+  ],
+  "rhythm_contract_sha256": "3586941e60268dafca6afbf68c780ca58bbaf335544a4d95aa47f0b96f69131e"
+}

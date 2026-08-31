@@ -1,0 +1,60 @@
+{
+  "method": "actual global matcher with increasing cross-video reuse penalty",
+  "videos": [
+    {
+      "video": 1,
+      "classification": "CREDIBLE",
+      "qa": {
+        "shots_total": 47,
+        "assigned": 47,
+        "weak_assignments": 5,
+        "hero_required_count": 10,
+        "hero_filled_hero": 4,
+        "hero_filled_strong_fallback": 6,
+        "hero_weak": 0,
+        "unique_moments": 44,
+        "unique_duplicate_clusters": 40,
+        "unique_sources": 14,
+        "max_moment_reuse": 2,
+        "same_source_adjacent_rate": 0.0,
+        "same_semantic_run_max": 4,
+        "near_duplicate_adjacent_count": 0,
+        "mean_match_score": 0.6703,
+        "p10_match_score": 0.3906,
+        "mean_framing": 0.6918,
+        "mean_visual_quality": 0.6834,
+        "mean_apex_fit": 0.8601,
+        "mean_semantic_fit": 0.5689
+      }
+    },
+    {
+      "video": 2,
+      "classification": "EXPERIMENTAL",
+      "qa": {
+        "shots_total": 47,
+        "assigned": 47,
+        "weak_assignments": 15,
+        "hero_required_count": 10,
+        "hero_filled_hero": 6,
+        "hero_filled_strong_fallback": 4,
+        "hero_weak": 1,
+        "unique_moments": 39,
+        "unique_duplicate_clusters": 30,
+        "unique_sources": 13,
+        "max_moment_reuse": 3,
+        "same_source_adjacent_rate": 0.0217,
+        "same_semantic_run_max": 5,
+        "near_duplicate_adjacent_count": 2,
+        "mean_match_score": 0.4873,
+        "p10_match_score": -0.0233,
+        "mean_framing": 0.6927,
+        "mean_visual_quality": 0.6757,
+        "mean_apex_fit": 0.8439,
+        "mean_semantic_fit": 0.5643
+      }
+    }
+  ],
+  "strong_full_videos": 0,
+  "credible_full_videos": 1,
+  "experimental_full_videos": 1
+}

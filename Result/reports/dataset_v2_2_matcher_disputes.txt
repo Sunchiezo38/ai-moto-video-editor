@@ -1,0 +1,7 @@
+DATASET v2.2 MATCHER DISPUTES
+
+1. Some subwindow_hints_v2 / semantic_event_* timestamps inherited from a
+   duplicate-cluster representative fall outside the owning moment's
+   source_start/source_end interval (example: mom_v2_000001).
+   Matcher action: logged only; dataset was not changed. Exact windows are
+   clamped/refined strictly inside the owning moment's source interval.

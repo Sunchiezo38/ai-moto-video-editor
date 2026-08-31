@@ -1,0 +1,18 @@
+[ ] Cuts feel musical with real footage
+[ ] Normal shots readable
+[ ] No bad camera angle
+[ ] No camera-adjustment clips
+[ ] Hero moments land on major music events
+[ ] Verse/groove refreshes visually
+[ ] No same-road spam
+[ ] Action understandable
+[ ] Scenic shots genuinely scenic
+[ ] Human shots meaningful
+[ ] Transitions work with footage
+[ ] QUALITY_FIRST coherent
+[ ] ACTION_BALANCED coherent
+[ ] CINEMATIC_DIVERSE coherent
+[ ] One variant good enough to refine
+
+SELECTED_VARIANT = NONE
+APPROVED_FOR_FINAL_REFINEMENT = NO
