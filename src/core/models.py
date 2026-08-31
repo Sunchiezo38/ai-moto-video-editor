@@ -6,7 +6,7 @@ SCHEMA_VERSION = "product-core-v1"
 
 @dataclass
 class _Model:
-    schema_version: str = SCHEMA_VERSION
+    schema_version: str = field(default=SCHEMA_VERSION, init=False)
     def to_dict(self) -> dict[str, Any]: return asdict(self)
 
 @dataclass
