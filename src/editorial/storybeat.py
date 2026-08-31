@@ -52,5 +52,5 @@ def exact_subwindows(moment: dict[str,Any], duration: float, step: float=.5, top
     apex=float(moment.get("action_apex_time",(lo+hi)/2)); out=[]; i=0; start=lo
     while start<=hi-duration+1e-6:
         end=start+duration; center=(start+end)/2; apex_fit=1-abs(apex-center)/max(duration,1e-6); quality=float(moment.get("framing_score",moment.get("technical_quality",.5))); score=.55*apex_fit+.45*quality
-        out.append(EditCandidate(str(moment.get("moment_id","moment")),f"window_{i:03d}",round(start,4),round(end,4),round(score,4))); i+=1; start+=step
+        out.append(EditCandidate(moment_id=str(moment.get("moment_id","moment")),subwindow_id=f"window_{i:03d}",start=round(start,4),end=round(end,4),score=round(score,4))); i+=1; start+=step
     return sorted(out,key=lambda x:(-x.score,x.start))[:top_k]
