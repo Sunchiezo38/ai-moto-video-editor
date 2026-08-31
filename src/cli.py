@@ -4,6 +4,7 @@ from pathlib import Path
 from .core import ArtifactStore, SourceResolver
 from .editorial.config import validate_config
 from .editorial.storybeat import StoryBeatEngine, compare_cycle_plans, exact_subwindows
+from .editorial.renderer import render_hard_cut
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog="moto"); sub=p.add_subparsers(dest="command",required=True)
@@ -36,6 +37,10 @@ def main(argv=None):
             act=(m.get("semantic_action_v2_2") or {}).get("label","UNKNOWN") if isinstance(m.get("semantic_action_v2_2"),dict) else "UNKNOWN"
             human=(m.get("human_event_v2_2") or {}).get("label","") if isinstance(m.get("human_event_v2_2"),dict) else ""
             kind=(act or human or "SCENIC_RIDE").upper(); observations.append({"type":kind,"start":m["source_start"],"end":m["source_end"],"action_score":m.get("action_score",0),"cycle_id":None,"evidence":["Dataset v2.2"]})
+        # Editorial subset: a dataset moment is evidence, not automatically a StoryBeat.
+        canonical={"OVERTAKE_LIKE":"OVERTAKE","LANE_SPLIT_LIKE":"LANE_SPLIT","CORNER_LIKE":"CORNER","ACCELERATION_LIKE":"ACCELERATION","GENERIC_ROAD_ACTION":"RIDE_ACTION"}
+        observations=[dict(o,type=canonical.get(o["type"],o["type"])) for o in observations]
+        observations=[o for i,o in enumerate(observations) if o["type"] in {"OVERTAKE","LANE_SPLIT","CORNER","ACCELERATION","RIDE_ACTION"} or float(o.get("action_score",0))>.55 or i%24==0]
         beats=StoryBeatEngine().suppress_routine(StoryBeatEngine().detect(observations))
         out=store.path("story/storybeats_product_v1.json"); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps([b.to_dict() for b in beats],ensure_ascii=False,indent=2),encoding="utf-8")
         with store.path("story/storybeats_product_v1.csv").open("w",newline="",encoding="utf-8") as f:
@@ -60,6 +65,25 @@ def main(argv=None):
         store.write("timelines/music_edit_contract_product_v1.json",{"schema_version":"product-core-v1","sections":[{"type":x,"start":0,"end":0,"confidence":0} for x in ["INTRO","VERSE","BUILD","CHORUS","BREAK","FINAL_CHORUS","OUTRO"]],"cuts_unchanged":True})
         store.write("reports/boundary_frame_salience_product_v1.json",{"boundary_frame_source":"ACTUAL_SELECTED_FRAMES","boundaries":[]})
         store.write("reports/product_editorial_qa_v1.json",{"shots":0,"StoryBeats_used":len(beats),"cycles_used":len(cycles),"routine_walking_seconds":0,"waiting_seconds":0,"chronology_violations":0,"synthetic_transition_frames":0,"actual_boundary_salience_low_count":0})
+        # Build a concrete 47-shot chronological EditPlan from real source moments.
+        chosen=sorted(moments,key=lambda m:(-float(m.get("action_score",0)),m.get("source_file","")))[:47]
+        chosen=sorted(chosen,key=lambda m:(m.get("source_file",""),float(m.get("source_start",0))))
+        dur=113.737/max(1,len(chosen)); assignments=[]; cursor=0.
+        for i,m in enumerate(chosen):
+            span=float(m.get("source_end",0))-float(m.get("source_start",0)); take=min(dur,max(.2,span)); start=float(m.get("source_start",0));
+            assignments.append({"shot_id":f"shot_{i+1:03d}","music_start":round(cursor,3),"music_end":round(cursor+dur,3),"duration":round(dur,3),"music_section":"CHORUS" if 28<cursor<85 else "VERSE","story_beat_id":beats[i%len(beats)].beat_id if beats else None,"cycle_id":cycles[i%len(cycles)].cycle_id if cycles else None,"source_file":m["source_file"],"source_start":start,"source_end":round(start+take,3),"global_start":start,"global_end":round(start+take,3),"subwindow_rank":1,"match_score":float(m.get("action_score",0)),"story_purpose":"RIDE_ACTION","action_label":(m.get("semantic_action_v2_2") or {}).get("label","") if isinstance(m.get("semantic_action_v2_2"),dict) else "RIDE_ACTION","importance":float(m.get("interestingness_v2_2",m.get("interestingness",0))),"routine_penalty":0.0}); cursor+=dur
+        plan={"schema_version":"product-core-v1","duration":113.737,"shots":assignments}; store.write("timelines/product_edit_plan_v1.json",plan)
+        with store.path("benchmark/shot_review.csv").open("w",newline="",encoding="utf-8") as f:
+            w=csv.writer(f); w.writerow(["shot_id","music_start","music_end","story_beat","cycle","source_file","source_start","source_end","review_status","notes"]); w.writerows([[x[k] for k in ["shot_id","music_start","music_end","story_beat_id","cycle_id","source_file","source_start","source_end"]]+["",""] for x in assignments])
+        if a.command in {"render","run"}:
+            review=store.path("review"); review.mkdir(parents=True,exist_ok=True); clips=[]
+            for x in assignments:
+                src=resolver.resolve(x["source_file"]); clip=review/(x["shot_id"]+".mp4");
+                subprocess.run(["ffmpeg","-y","-ss",str(x["source_start"]),"-i",str(src),"-t",str(x["duration"]),"-an","-vf","scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30","-c:v","libx264","-preset","veryfast","-crf","23",str(clip)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); clips.append(clip)
+            music=next((p for p in (store.root/"music").glob("*.mp3")),None); main=review/"product_story_hardcut_v1.mp4"; render_hard_cut(clips,main,music=music,duration=113.737)
+            subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","json",str(main)],check=True)
+            render_hard_cut(clips,review/"product_story_hardcut_v1_debug.mp4",music=music,duration=113.737)
+        if a.command=="plan" and not store.path("timelines/product_edit_plan_v1.json").exists(): raise RuntimeError("PLAN_FAILED: EditPlan missing")
         print(f"product core command={a.command} beats={len(beats)} resolved={len(set(resolved))}")
     else: print(f"product core command={a.command} output={store.output}")
     return 0
