@@ -44,7 +44,8 @@ def view360(root,q,j):
  for i,(name,yaw) in enumerate(views.items(),1):extract_view(src,0,yaw,0,0,90,folder/(name+'.jpg'));q.checkpoint(j['job_id'],i,len(views),{'folder':str(folder)})
  return {'folder':str(folder)}
 def plan(root,q,j):
- row=sqlite3.connect(_mdb(root)).execute('select path,duration from media where readable=1 order by duration desc limit 1').fetchone()
+ rows=sqlite3.connect(_mdb(root)).execute('select path,duration from media where readable=1 order by path').fetchall()
+ row=rows[int(j['job_id'][:8],16)%len(rows)] if rows else None
  if not row:raise RuntimeError('no readable media indexed')
  meta=json.loads(j['metadata_json'] or '{}');meta.update({'source':row[0],'source_duration':row[1]});q.checkpoint(j['job_id'],1,1,meta);return {'render_job':q.enqueue('CLIP_RENDER',row[0],j['priority'],'GPU',meta,j['job_id'])}
 def render(root,q,j):
